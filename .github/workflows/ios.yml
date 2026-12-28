@@ -23,6 +23,8 @@ jobs:
           PHONE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
           xcrun simctl boot "$PHONE" || true
           xcrun simctl bootstatus "$PHONE" -b >/dev/null
+          # No first-time keyboard tip over the keys.
+          xcrun simctl spawn "$PHONE" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
           set -o pipefail
           TEST_RUNNER_SHOTS="$RUNNER_TEMP/shots" xcodebuild test -project ios/BadDay.xcodeproj -scheme BadDay \
             -destination "id=$PHONE" -derivedDataPath ios/build -resultBundlePath "$RUNNER_TEMP/result.xcresult" \
