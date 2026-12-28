@@ -115,3 +115,27 @@ export function doubleText() {
   });
   return { total, lost, sideways: wide() && !wideBefore };
 }
+
+/** Average light of a screenshot, 0 for black and 1 for white. Runs in any browser page. */
+export async function brightness(src) {
+  const img = new Image();
+  img.src = `data:image/jpeg;base64,${src}`;
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = 60;
+  c.height = 130;
+  const g = c.getContext('2d');
+  g.drawImage(img, 0, 0, 60, 130);
+  const d = g.getImageData(0, 0, 60, 130).data;
+  const lin = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  let n = 0;
+  for (let i = 0; i < d.length; i += 4) n += 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]);
+  return n / (d.length / 4);
+}
+
+/** Remember every moment the page froze. Must start before the page does. */
+export function watchFreezes() {
+  window.__badDay = [];
+  new PerformanceObserver((l) => window.__badDay.push(...l.getEntries().map((e) => e.duration)))
+    .observe({ type: 'longtask', buffered: true });
+}
