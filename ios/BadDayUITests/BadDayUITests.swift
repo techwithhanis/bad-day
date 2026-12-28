@@ -26,8 +26,16 @@ final class BadDayUITests: XCTestCase {
         let ready = address.waitForExistence(timeout: 90)
         if !ready { shot("0-not-ready") }
         XCTAssertTrue(ready, "The screen never opened. \(app.debugDescription)")
-        address.tap()
-        address.typeText("localhost:8000/before.html")
+        // A slow simulator can drop keys typed before its keyboard is up.
+        let site = "localhost:8000/before.html"
+        for _ in 0..<3 where (address.value as? String) != site {
+            address.tap()
+            _ = app.keyboards.firstMatch.waitForExistence(timeout: 10)
+            let typed = (address.value as? String) ?? ""
+            if typed.hasPrefix("local") { address.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: typed.count)) }
+            address.typeText(site)
+        }
+        XCTAssertEqual(address.value as? String, site, "The address never reached the box.")
         shot("1-ready")
 
         app.webViews.buttons["Ruin it"].tap()
