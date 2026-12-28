@@ -5,7 +5,7 @@ plugins {
 // The screen and the scoring come from the shared code in /src, so all versions of Bad Day agree.
 val sharedCode = tasks.register<Sync>("sharedCode") {
     from(rootDir.resolve("../src")) {
-        include("address.js", "conditions.js", "local.js", "page.js", "report.js", "score.js", "spoil.js", "ui.js")
+        include("address.js", "conditions.js", "local.js", "page.js", "phone.js", "report.js", "score.js", "spoil.js", "ui.js")
     }
     into(layout.buildDirectory.dir("shared/src"))
 }

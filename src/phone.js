@@ -1,10 +1,11 @@
-import { CONDITIONS } from './src/conditions.js';
-import { localBackend } from './src/local.js';
-import { doubleText } from './src/page.js';
-import { settings, spoil } from './src/spoil.js';
-import { mount } from './src/ui.js';
+import { CONDITIONS } from './conditions.js';
+import { localBackend, toPng } from './local.js';
+import { doubleText } from './page.js';
+import { settings, spoil } from './spoil.js';
+import { mount } from './ui.js';
 
-// Talks to MainActivity.java, which owns the web view with the website in it.
+// The Android and iPhone apps. Talks to MainActivity.java or ViewController.swift,
+// which own the web view with the website in it.
 let last = 0;
 const waiting = new Map();
 const ask = (what, data = {}) => new Promise((ok, no) => {
@@ -16,7 +17,7 @@ const call = (fn, arg) => `(${fn})(${arg === undefined ? '' : JSON.stringify(arg
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 const driver = {
-  // Android does not let an app slow down the network or processor of a web view.
+  // Phones do not let an app slow down the network or processor of a web view.
   skips: ['slow', 'old'],
   local: (fn, arg) => fn(arg),
   async open(url, { wait, dark }) {
@@ -53,5 +54,6 @@ Object.assign(ui, mount(localBackend(driver, {
     try { await ask('live', { url: site, dark: id === 'night', name: CONDITIONS[id].name, script }); } catch (error) { await ask('stopLive'); throw error; }
     return '';
   },
-  savePicture: (png) => ask('share', { png }),
+  // Safari will not hand over a picture drawn from HTML, so the iPhone app draws it itself.
+  savePicture: async (html) => ask('share', window.Phone.draws ? { html } : { png: await toPng(html) }),
 })));

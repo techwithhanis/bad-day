@@ -41,7 +41,7 @@ const phone = (r) =>
 
 export const css = `
 *{box-sizing:border-box;margin:0}
-body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14181b;background:#b9c6cc}
+body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14181b;background:#b9c6cc;-webkit-text-size-adjust:100%}
 .phone{border-radius:44px;background:#14181b;box-shadow:0 0 0 7px #14181b}
 .screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#fff}
 .layer{position:absolute;inset:0;width:100%;height:100%;display:block}
