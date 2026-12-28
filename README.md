@@ -88,6 +88,8 @@ It asks for Chrome's `debugger` permission, because that is the only way an exte
 
 Test and try sites on a real phone, or share a page to Bad Day from any browser. The source is in [`android/`](android) and needs Android 10 or newer.
 
+![The Android app: ready to test, live mode with a cracked screen, a result and earlier tests](docs/android.png)
+
 Open the `android` folder in Android Studio and press **Run**, or:
 
 ```bash
