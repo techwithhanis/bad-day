@@ -3,3 +3,4 @@ bad-day-report/
 demo-report/
 .DS_Store
 dist/
+__pycache__/

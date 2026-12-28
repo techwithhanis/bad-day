@@ -27,7 +27,7 @@ const box = (t, colour) =>
 const RED = '#e4231b';
 const overlays = {
   sun: () => `<div class="layer" style="background:#fff;opacity:.42"></div><div class="layer" style="background:radial-gradient(circle at 78% 16%,#fff 0 8%,rgba(255,255,255,.82) 20%,rgba(255,255,255,0) 58%)"></div>`,
-  bus: (r) => `<img class="layer" style="opacity:.4;transform:translate(7px,-9px)" src="data:image/jpeg;base64,${r.image}"><img class="layer" style="opacity:.3;transform:translate(-6px,11px)" src="data:image/jpeg;base64,${r.image}">
+  bus: (r) => `<img alt="" class="layer" style="opacity:.4;transform:translate(7px,-9px)" src="data:image/jpeg;base64,${r.image}"><img alt="" class="layer" style="opacity:.3;transform:translate(-6px,11px)" src="data:image/jpeg;base64,${r.image}">
     <svg class="layer" viewBox="0 0 ${size(r).w} ${size(r).h}">${r.dots.map((d) => `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="5" fill="${d.ok ? '#0b7a4b' : RED}" stroke="#fff" stroke-width="1.5"/>`).join('')}</svg>`,
   hand: (r) => `<svg class="layer" viewBox="0 0 ${size(r).w} ${size(r).h}"><rect width="${size(r).w}" height="${size(r).h * REACH}" fill="#14181b" fill-opacity=".45"/><path d="M0 ${size(r).h * REACH}H${size(r).w}" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/>${r.boxes.map((b) => box(b, RED)).join('')}</svg>`,
   crack: (r) => `<svg class="layer" viewBox="0 0 ${size(r).w} ${size(r).h}"><rect y="${size(r).h - DEAD}" width="${size(r).w}" height="${DEAD}" fill="#0c0d0f" fill-opacity=".88"/>${Array.from({ length: Math.ceil(size(r).w / 47) }, (_, i) => `<rect x="${i * 47 + 8}" y="${size(r).h - DEAD}" width="${1 + (i % 3)}" height="${DEAD}" fill="${['#3df06b', '#e93cf0', '#4db4ff'][i % 3]}" fill-opacity=".8"/>`).join('')}${r.boxes.map((b) => box(b, RED)).join('')}${crack()}</svg>`,
@@ -37,7 +37,7 @@ const overlays = {
   night: (r) => `<div class="layer" style="box-shadow:inset 0 0 90px rgba(0,0,0,${(0.75 - r.light * 0.6).toFixed(2)})"></div>`,
 };
 const phone = (r) =>
-  `<div class="phone ${r.id}" style="width:${size(r).w}px;height:${size(r).h}px;${r.id === 'night' ? `box-shadow:0 0 0 7px #14181b,0 0 ${Math.round(r.light * 90)}px ${Math.round(r.light * 26)}px #fff` : ''}"><div class="screen">${r.image ? `<img class="layer" src="data:image/jpeg;base64,${r.image}">` : ''}${overlays[r.id](r)}</div></div>`;
+  `<div class="phone ${r.id}" style="width:${size(r).w}px;height:${size(r).h}px;${r.id === 'night' ? `box-shadow:0 0 0 7px #14181b,0 0 ${Math.round(r.light * 90)}px ${Math.round(r.light * 26)}px #fff` : ''}"><div class="screen">${r.image ? `<img alt="" class="layer" src="data:image/jpeg;base64,${r.image}">` : ''}${overlays[r.id](r)}</div></div>`;
 
 export const css = `
 *{box-sizing:border-box;margin:0}
