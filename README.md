@@ -115,7 +115,7 @@ Test every change, and stop the ones that make your site worse.
 ```yaml
 - uses: actions/setup-node@v4
   with: { node-version: 22 }
-- uses: techwithhanis/bad-day@main
+- uses: techwithhanis/bad-day@v0.4.0
   with:
     url: https://your-site.com
     min: 70
