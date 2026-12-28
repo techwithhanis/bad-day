@@ -1,29 +1,17 @@
 import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
 import { randomBytes } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { run, CONDITIONS } from './run.js';
 import { live } from './live.js';
 import { article } from './report.js';
+import { plain, siteUrl } from './address.js';
 import * as history from './history.js';
 import { screen } from './screen.js';
 
-/** Only websites. The app must not be a way to open files on this computer. */
-export function siteUrl(input) {
-  const text = String(input || '').trim();
-  if (!text) throw new Error('Type a website address first.');
-  const local = /^(localhost|127\.|\[::1\])/.test(text);
-  let url;
-  try { url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `${local ? 'http' : 'https'}://${text}`); } catch { throw new Error('That does not look like a website address.'); }
-  if (!/^https?:$/.test(url.protocol)) throw new Error('Only http and https addresses work here.');
-  return url.href;
-}
-const plain = (error) => {
-  const m = String(error.message).split('\n')[0];
-  if (/ERR_NAME_NOT_RESOLVED/.test(m)) return 'No website was found at that address. Check the spelling.';
-  if (/ERR_CONNECTION_REFUSED/.test(m)) return 'Nothing is running at that address. Start your site and try again.';
-  if (/ERR_INTERNET_DISCONNECTED/.test(m)) return 'This computer is offline.';
-  return m.replace(/^.*?: (net::)?/, '');
-};
+export { siteUrl };
+
+const SCRIPTS = ['web.js', 'ui.js', 'report.js', 'score.js'];
 
 /** The app is a small server that only this computer can reach. */
 export async function serve({ port = 0, headless = false } = {}) {
@@ -35,7 +23,7 @@ export async function serve({ port = 0, headless = false } = {}) {
     const send = (code, type, body) => {
       res.writeHead(code, {
         'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer',
-        'content-security-policy': "default-src 'none'; img-src data: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+        'content-security-policy': "default-src 'none'; img-src data: 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
       });
       res.end(body);
     };
@@ -50,6 +38,7 @@ export async function serve({ port = 0, headless = false } = {}) {
       const path = rest.join('/');
 
       if (req.method === 'GET' && path === '') return send(200, 'text/html; charset=utf-8', screen(Object.entries(CONDITIONS).map(([id, c]) => ({ id, name: c.name }))));
+      if (req.method === 'GET' && SCRIPTS.includes(path)) return send(200, 'text/javascript; charset=utf-8', await readFile(new URL(path, import.meta.url)));
       if (req.method === 'GET' && path === 'runs') return json(200, await history.list());
       if (rest[0] === 'runs' && rest[1]) {
         if (req.method === 'DELETE') { await history.remove(rest[1]); return json(200, {}); }

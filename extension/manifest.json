@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Bad Day",
+  "version": "0.3.0",
+  "description": "See your website the way a user sees it on their worst day: cracked screen, blazing sun, slow internet, one free hand.",
+  "author": "Shilpa Rani, Tech With Hanish",
+  "homepage_url": "https://github.com/techwithhanis/bad-day",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Give this page a bad day" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["activeTab", "debugger"]
+}
