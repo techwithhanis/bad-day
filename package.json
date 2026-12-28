@@ -1,6 +1,6 @@
 {
   "name": "bad-day",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "See your website the way a user sees it on their worst day: cracked screen, blazing sun, slow internet, one free hand.",
   "type": "module",
   "bin": { "bad-day": "bin/bad-day.js" },
@@ -9,7 +9,7 @@
   "engines": { "node": ">=20" },
   "dependencies": { "playwright-core": "^1.63.0" },
   "keywords": ["accessibility", "a11y", "ux", "testing", "mobile", "playwright", "cli", "web-performance", "contrast", "usability"],
-  "author": "Tech With Hanish (https://techwithhanish.com)",
+  "author": "Shilpa Rani, Tech With Hanish (https://techwithhanish.com)",
   "repository": "github:techwithhanis/bad-day",
   "license": "MIT"
 }
