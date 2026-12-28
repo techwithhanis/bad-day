@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as s from '../src/score.js';
+import { badge } from '../src/report.js';
 
 const white = [255, 255, 255];
 test('without glare, contrast matches WCAG', () => {
@@ -36,4 +37,8 @@ test('only fixed buttons can be stuck under the crack', () => {
 test('an empty page does not divide by zero', () => {
   assert.equal(s.share(0, 0), 100);
   assert.equal(s.average([]), 0);
+});
+test('the badge shows the score', () => {
+  assert.match(badge(92), /92\/100/);
+  assert.notEqual(badge(92).match(/fill="(#[0-9a-f]{6})"\/><g/)[1], badge(20).match(/fill="(#[0-9a-f]{6})"\/><g/)[1]);
 });

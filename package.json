@@ -1,6 +1,6 @@
 {
   "name": "bad-day",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Test your website on a user's worst day: cracked screen, blazing sun, slow internet, one free hand. Scores mobile usability, accessibility and speed.",
   "type": "module",
   "bin": {

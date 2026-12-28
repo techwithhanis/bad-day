@@ -20,3 +20,19 @@ jobs:
       - run: npx playwright-core install chromium
       - name: Test the terminal app and the extension
         run: BAD_DAY_CHROMIUM=$(node -p "require('playwright-core').chromium.executablePath()") xvfb-run -a npm test
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: good
+        uses: ./
+        with: { url: demo/after.html, min: 90 }
+      - id: bad
+        uses: ./
+        continue-on-error: true
+        with: { url: demo/before.html, min: 90, only: "sun,crack" }
+      - name: A low score fails the step
+        run: test "${{ steps.bad.outcome }}" = failure && test "${{ steps.good.outputs.score }}" -ge 90

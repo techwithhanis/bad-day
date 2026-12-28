@@ -103,3 +103,12 @@ export const summary = (report) => ({
   ...report,
   results: report.results.map(({ id, name, score, says, items, fix }) => ({ id, name, score, says, items, fix })),
 });
+
+/** A small picture of the score for a README. */
+export function badge(score) {
+  const value = `${score}/100`;
+  const left = 62;
+  const right = 14 + value.length * 7;
+  const colour = score >= 75 ? '#0b7a4b' : score >= 55 ? '#8a5a00' : '#b8150e';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${left + right}" height="20" role="img" aria-label="Bad Day score: ${value}"><title>Bad Day score: ${value}</title><rect width="${left + right}" height="20" rx="4" fill="#14181b"/><path d="M${left} 0h${right - 4}a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H${left}z" fill="${colour}"/><g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle"><text x="${left / 2}" y="14">bad day</text><text x="${left + right / 2}" y="14">${value}</text></g></svg>\n`;
+}
