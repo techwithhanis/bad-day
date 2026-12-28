@@ -1,15 +1,46 @@
 {
   "name": "bad-day",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "See your website the way a user sees it on their worst day: cracked screen, blazing sun, slow internet, one free hand.",
   "type": "module",
-  "bin": { "bad-day": "bin/bad-day.js" },
-  "files": ["bin", "src", "demo"],
-  "scripts": { "test": "node --test test/*.test.js", "demo": "node bin/bad-day.js demo/before.html --out demo-report" },
-  "engines": { "node": ">=20" },
-  "dependencies": { "playwright-core": "^1.63.0" },
-  "keywords": ["accessibility", "a11y", "ux", "testing", "mobile", "playwright", "cli", "web-performance", "contrast", "usability"],
+  "bin": {
+    "bad-day": "bin/bad-day.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "demo"
+  ],
+  "scripts": {
+    "start": "node bin/bad-day.js",
+    "test": "node --test test/*.test.js",
+    "demo": "node bin/bad-day.js demo/before.html --out demo-report",
+    "build:extension": "node scripts/build-extension.js",
+    "icons": "node scripts/icons.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright-core": "^1.63.0"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "ux",
+    "testing",
+    "mobile",
+    "playwright",
+    "cli",
+    "web-performance",
+    "contrast",
+    "usability",
+    "chrome-extension",
+    "android"
+  ],
   "author": "Shilpa Rani, Tech With Hanish (https://techwithhanish.com)",
   "repository": "github:techwithhanis/bad-day",
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/techwithhanis/bad-day#readme",
+  "bugs": "https://github.com/techwithhanis/bad-day/issues"
 }

@@ -1,0 +1,14 @@
+name: A new bad condition
+description: Suggest another way to ruin someone's day
+labels: [new condition]
+body:
+  - type: textarea
+    id: day
+    attributes:
+      label: What is happening to the person?
+      placeholder: They are carrying a sleeping baby and can only use their little finger.
+    validations: { required: true }
+  - type: textarea
+    id: measure
+    attributes:
+      label: What could Bad Day measure on the page?
