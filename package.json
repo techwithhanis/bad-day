@@ -1,7 +1,7 @@
 {
   "name": "bad-day",
   "version": "0.3.0",
-  "description": "See your website the way a user sees it on their worst day: cracked screen, blazing sun, slow internet, one free hand.",
+  "description": "Test your website on a user's worst day: cracked screen, blazing sun, slow internet, one free hand. Scores mobile usability, accessibility and speed.",
   "type": "module",
   "bin": {
     "bad-day": "bin/bad-day.js"
@@ -27,16 +27,22 @@
   "keywords": [
     "accessibility",
     "a11y",
+    "accessibility-testing",
+    "mobile-testing",
+    "usability-testing",
     "ux",
-    "testing",
-    "mobile",
-    "playwright",
-    "cli",
+    "wcag",
+    "color-contrast",
+    "dark-mode",
     "web-performance",
-    "contrast",
-    "usability",
+    "slow-network",
+    "responsive-design",
+    "website-tester",
+    "playwright",
     "chrome-extension",
-    "android"
+    "android",
+    "ios",
+    "cli"
   ],
   "author": "Shilpa Rani, Tech With Hanish (https://techwithhanish.com)",
   "repository": "github:techwithhanis/bad-day",

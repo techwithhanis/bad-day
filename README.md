@@ -1,10 +1,10 @@
-# Bad Day
+# Bad Day: test your website on a user's worst day
 
 [![test](https://github.com/techwithhanis/bad-day/actions/workflows/test.yml/badge.svg)](https://github.com/techwithhanis/bad-day/actions/workflows/test.yml)
 [![android](https://github.com/techwithhanis/bad-day/actions/workflows/android.yml/badge.svg)](https://github.com/techwithhanis/bad-day/actions/workflows/android.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-14181b)](LICENSE)
 
-**See your website the way a user sees it on their worst day.** Cracked screen, blazing sun, one bar of signal, a bumpy bus and one free hand.
+**Bad Day is a free, open-source tool that tests how your website holds up on a phone in real life:** a cracked screen, blazing sun, slow internet, a bumpy bus and one free hand. It scores mobile usability, accessibility and speed out of 100, shows a picture of each problem and tells you how to fix it.
 
 ![A demo shop tested under eight bad conditions, scoring 49 out of 100](docs/before.png)
 
@@ -116,6 +116,26 @@ It runs six conditions. Android does not let an app slow down the network or the
 - Text on photos and gradients is not measured for sunlight. The report says how much was skipped.
 - It tests one page as a visitor who is not signed in, including any cookie banner.
 - A score of 100 is not proof of accessibility. Test with real people too.
+
+## Questions
+
+**How do I test my website on a phone screen in sunlight?**
+Run `npx github:techwithhanis/bad-day your-site.com --only sun`. It adds reflected daylight to every text colour, lists the text people can no longer read and suggests a colour that works.
+
+**How do I check that my buttons are big enough to tap?**
+Use `--only bus`. It aims 300 shaky taps at every button and link and tells you which ones people miss.
+
+**How do I test my site on slow internet?**
+Use `--only slow`. It loads the page at 400 kbit/s with a 400 ms delay and measures when the first thing appears.
+
+**Can I test a site on localhost?**
+Yes. Run `npx github:techwithhanis/bad-day localhost:3000`.
+
+**How is this different from Lighthouse?**
+Lighthouse checks a page against technical rules. Bad Day shows what a person in a bad situation sees, and lets you use the site that way yourself. They work well together.
+
+**Is it free?**
+Yes, all of it, under the MIT licence. There is no paid version and no account.
 
 ## Contributing
 
