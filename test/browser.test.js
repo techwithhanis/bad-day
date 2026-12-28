@@ -55,5 +55,5 @@ test('the command writes files and --min fails the build', () => {
   assert.equal(cli(demo, '--only', 'sun', '--out', out, '--min', '90').status, 1);
   assert.equal(JSON.parse(readFileSync(join(out, 'report.json'))).results.length, 1);
   assert.equal(cli(demo, '--only', 'nope').status, 2);
-  assert.equal(cli().status, 2);
+  assert.equal(cli('--port', 'abc').status, 2);
 });
