@@ -45,6 +45,17 @@ final class ViewController: UIViewController, WKScriptMessageHandler, WKNavigati
         setup.userContentController.addUserScript(WKUserScript(
             source: "window.Phone = { draws: true, ask: (id, what, data) => webkit.messageHandlers.phone.postMessage({ id, what, data }) }",
             injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #if DEBUG
+        // Show problems on the screen, where a tester or a UI test can read them.
+        setup.userContentController.addUserScript(WKUserScript(
+            source: """
+            const show = (text) => document.documentElement.append(Object.assign(document.createElement('p'), { textContent: 'Problem: ' + text }));
+            addEventListener('error', (e) => show(e.message || (e.target.src || e.target.href) + ' did not load'), true);
+            addEventListener('unhandledrejection', (e) => show(e.reason));
+            addEventListener('securitypolicyviolation', (e) => show(e.violatedDirective + ' blocked ' + e.blockedURI));
+            """,
+            injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #endif
         screen = WKWebView(frame: .zero, configuration: setup)
         screen.isOpaque = false
         screen.backgroundColor = UIColor(named: "Sky")
