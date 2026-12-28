@@ -7,7 +7,7 @@
 
 **Bad Day is a free, open-source tool that tests how your website holds up on a phone in real life:** a cracked screen, blazing sun, slow internet, a bumpy bus and one free hand. It scores mobile usability, accessibility and speed out of 100, shows a picture of each problem and tells you how to fix it.
 
-![A demo shop tested under eight bad conditions, scoring 49 out of 100](docs/before.png)
+![A demo shop on a cracked screen, in the sun, on a bus, at 3 a.m., without glasses and with one hand, with a score and a fix for each](docs/demo.gif)
 
 ```bash
 npx github:techwithhanis/bad-day
@@ -48,7 +48,7 @@ The total is the plain average.
 
 ## Fixing it works
 
-This is the same shop after changing its colours, button sizes, fixed bar and dark mode. Both pages are in [`demo/`](demo).
+The demo shop above scores 49 out of 100. This is the same shop after changing its colours, button sizes, fixed bar and dark mode. Both pages are in [`demo/`](demo).
 
 ![The same shop after fixes, scoring 100 out of 100](docs/after.png)
 
@@ -68,7 +68,7 @@ bad-day your-site.com --wait 3000   # for pages that load late
 
 The conditions are called `sun`, `bus`, `hand`, `crack`, `slow`, `old`, `glasses` and `night`.
 
-You get `report.html`, `card.png` to share and `report.json` for scripts.
+You get `report.html`, `card.png` to share, `badge.svg` for a README and `report.json` for scripts.
 
 ## Chrome extension
 
@@ -108,16 +108,30 @@ The same six conditions on an iPhone. The source is in [`ios/`](ios) and needs i
 
 Open `ios/BadDay.xcodeproj`, choose your team under **Signing & Capabilities**, pick your iPhone and press **Run**. A free Apple account is enough for your own phone.
 
-## In GitHub Actions
+## GitHub Action
+
+Test every change, and stop the ones that make your site worse.
 
 ```yaml
 - uses: actions/setup-node@v4
   with: { node-version: 22 }
-- run: npx --yes github:techwithhanis/bad-day https://your-site.com --min 70
-- uses: actions/upload-artifact@v4
-  if: always()
-  with: { name: bad-day, path: bad-day-report }
+- uses: techwithhanis/bad-day@v0.4.0
+  with:
+    url: https://your-site.com
+    min: 70
 ```
+
+The scores and fixes appear in the run's summary. Set `only: sun,bus` to run some conditions. The full report is saved in `bad-day-report`, ready for `actions/upload-artifact`.
+
+## Show your score
+
+Every test also writes `badge.svg`. Add it to your repository and put this in your README:
+
+```markdown
+[![Bad Day score](badge.svg)](https://github.com/techwithhanis/bad-day)
+```
+
+Ours, for [techwithhanish.com](https://techwithhanish.com): ![Bad Day score: 92/100](docs/badge.svg)
 
 ## What it cannot tell you
 

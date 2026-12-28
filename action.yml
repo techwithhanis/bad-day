@@ -1,0 +1,44 @@
+name: Bad Day website test
+description: Test a page on a cracked screen, in blazing sun, on slow internet and with one hand. Scores mobile UX, accessibility and speed.
+author: Shilpa Rani, Tech With Hanish
+branding: { icon: cloud-lightning, color: gray-dark }
+inputs:
+  url:
+    description: The page to test, or an HTML file in your repository
+    required: true
+  min:
+    description: Fail when the score is below this number
+    default: '0'
+  only:
+    description: Conditions to run, such as sun,bus. Runs all of them when empty
+    default: ''
+  out:
+    description: Folder for the report
+    default: bad-day-report
+outputs:
+  score:
+    description: The total score, 0 to 100
+    value: ${{ steps.test.outputs.score }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: npm ci --omit=dev --prefix "$GITHUB_ACTION_PATH" --no-audit --no-fund
+    - id: test
+      shell: bash
+      env:
+        PAGE: ${{ inputs.url }}
+        MIN: ${{ inputs.min }}
+        ONLY: ${{ inputs.only }}
+        OUT: ${{ inputs.out }}
+      run: |
+        code=0
+        node "$GITHUB_ACTION_PATH/bin/bad-day.js" "$PAGE" --min "$MIN" --out "$OUT" ${ONLY:+--only "$ONLY"} || code=$?
+        [ -f "$OUT/report.json" ] && node -e '
+          const fs = require("fs");
+          const r = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+          const cell = (t) => String(t).replace(/[|<>\n]/g, " ");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `score=${r.score}\n`);
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Bad Day: ${r.score}/100\n\n${cell(r.verdict)}\n\n| Condition | Score | What happened | Fix |\n|---|---|---|---|\n${r.results.map((x) => `| ${x.name} | ${x.score} | ${cell(x.says)} | ${cell(x.fix || "")} |`).join("\n")}\n`);
+        ' "$OUT/report.json"
+        exit $code

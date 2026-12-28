@@ -17,8 +17,8 @@ android {
         applicationId = "com.techwithhanish.badday"
         minSdk = 29
         targetSdk = 36
-        versionCode = 300
-        versionName = "0.3.0"
+        versionCode = 400
+        versionName = "0.4.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

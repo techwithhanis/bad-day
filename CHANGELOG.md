@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-28)
 
 - Added the iPhone app, with the same six conditions as Android.
+- Added a GitHub Action.
+- Added `badge.svg`, a picture of the score for a README.
 
 ## 0.3.0 (2026-12-28)
 
