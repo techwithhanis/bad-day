@@ -2,6 +2,7 @@
 
 [![test](https://github.com/techwithhanis/bad-day/actions/workflows/test.yml/badge.svg)](https://github.com/techwithhanis/bad-day/actions/workflows/test.yml)
 [![android](https://github.com/techwithhanis/bad-day/actions/workflows/android.yml/badge.svg)](https://github.com/techwithhanis/bad-day/actions/workflows/android.yml)
+[![ios](https://github.com/techwithhanis/bad-day/actions/workflows/ios.yml/badge.svg)](https://github.com/techwithhanis/bad-day/actions/workflows/ios.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-14181b)](LICENSE)
 
 **Bad Day is a free, open-source tool that tests how your website holds up on a phone in real life:** a cracked screen, blazing sun, slow internet, a bumpy bus and one free hand. It scores mobile usability, accessibility and speed out of 100, shows a picture of each problem and tells you how to fix it.
@@ -102,6 +103,8 @@ It runs six conditions. Android does not let an app slow down the network or the
 ## iPhone app
 
 The same six conditions on an iPhone. The source is in [`ios/`](ios) and needs iOS 17.4 or newer, and a Mac with Xcode 16 or newer.
+
+![The iPhone app: a result, live mode with a cracked screen and earlier tests](docs/ios.png)
 
 Open `ios/BadDay.xcodeproj`, choose your team under **Signing & Capabilities**, pick your iPhone and press **Run**. A free Apple account is enough for your own phone.
 
