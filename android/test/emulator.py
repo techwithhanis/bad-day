@@ -21,11 +21,20 @@ def shot(name):
     (SHOTS / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p"))
 
 
+def box(node):
+    return tuple(map(int, re.findall(r"-?\d+", node.get("bounds"))))
+
+
+def on_screen(node):
+    x1, y1, x2, y2 = box(node)
+    return x2 - x1 > 10 and y2 - y1 > 20 and y1 >= 0 and y2 <= 2400
+
+
 def nodes():
     for _ in range(3):
         try:
             adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
-            return list(ET.fromstring(adb("exec-out", "cat", "/sdcard/ui.xml")).iter("node"))
+            return [n for n in ET.fromstring(adb("exec-out", "cat", "/sdcard/ui.xml")).iter("node") if on_screen(n)]
         except (subprocess.CalledProcessError, ET.ParseError):
             time.sleep(2)
     return []
@@ -52,7 +61,7 @@ def find(pattern, wait=60, dismiss=True):
 
 
 def tap(node):
-    x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
+    x1, y1, x2, y2 = box(node)
     adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
 
 
@@ -71,44 +80,36 @@ adb("shell", f"am start -W -a android.intent.action.SEND -t text/plain -n {APP}/
 find(r"10\.0\.2\.2:8000/before\.html")
 shot("1-ready")
 
+print("Try it live")
+top = box(find(r"^Cracked screen$"))[1]
+tap(min((n for n in nodes() if words(n) == "Try it live"), key=lambda n: abs(box(n)[1] - top)))
+find(r"^Done$")
+find(r"Plants that forgive you")
+time.sleep(2)
+shot("2-live")
+adb("shell", "input", "keyevent", "BACK")
+find(r"^Ruin it$")
+
 print("Test it")
 tap(find(r"^Ruin it$"))
 find(r"^Done\.", wait=120)
-shot("2-result")
+shot("3-result")
 text = [words(n) for n in nodes()]
 total = next(int(m.group(1)) for t in text if (m := re.match(r"^(\d+)", t)))
 print("Score", total)
 assert 15 <= total <= 65, text
 assert any("give up here" in t or "in the office" in t for t in text), text
 
-print("Try it live")
-for _ in range(6):
-    if any(words(n) == "Cracked screen" for n in nodes()):
-        break
-    adb("shell", "input", "swipe", "500", "1500", "500", "700", "300")
-    time.sleep(1)
-adb("shell", "input", "swipe", "500", "1500", "500", "900", "300")
-time.sleep(1)
-shot("3-cards")
-buttons = [n for n in nodes() if words(n) == "Try it live"]
-assert buttons, "no live button on screen"
-tap(buttons[-1])
-find(r"^Done$")
-time.sleep(3)
-shot("4-live")
-adb("shell", "input", "keyevent", "BACK")
-find(r"Try it live|Ruin it")
-
 print("Save the picture")
-for _ in range(14):
+for _ in range(20):
     if any("Save picture" in words(n) for n in nodes()):
         break
     adb("shell", "input", "swipe", "500", "1700", "500", "500", "200")
     time.sleep(1)
-shot("5-history")
+shot("4-history")
 tap(find(r"Save picture", wait=10))
 time.sleep(6)
-shot("6-share")
+shot("5-share")
 saved = adb("shell", "ls", "-la", "/sdcard/Pictures/Bad\\ Day").decode()
 print(saved)
 assert ".png" in saved
