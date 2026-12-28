@@ -1,5 +1,6 @@
 package com.techwithhanish.badday;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
@@ -143,7 +144,9 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    /** For Android 10 to 12. Newer versions use the callback registered in onCreate. */
     @Override
+    @SuppressLint("GestureBackNavigation")
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
         goBack();
