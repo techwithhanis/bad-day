@@ -191,6 +191,7 @@ final class ViewController: UIViewController, WKScriptMessageHandler, WKNavigati
 /// Draws a page of HTML into a 1600 by 900 PNG.
 private final class Artist: NSObject, WKNavigationDelegate {
     private let canvas = WKWebView(frame: CGRect(x: 0, y: 0, width: 1600, height: 900))
+    private let cover = UIView()
     private let done: (Data?) -> Void
 
     init(html: String, in parent: UIView, done: @escaping (Data?) -> Void) {
@@ -199,7 +200,12 @@ private final class Artist: NSObject, WKNavigationDelegate {
         canvas.navigationDelegate = self
         canvas.isUserInteractionEnabled = false
         canvas.scrollView.contentInsetAdjustmentBehavior = .never
+        // It has to be on the screen to be drawn, so it sits at the back with a cover over it.
+        cover.frame = parent.bounds
+        cover.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        cover.backgroundColor = parent.backgroundColor
         parent.insertSubview(canvas, at: 0)
+        parent.insertSubview(cover, aboveSubview: canvas)
         canvas.loadHTMLString(html.replacingOccurrences(of: "<meta charset", with: "<meta name=\"viewport\" content=\"width=1600\"><meta charset"), baseURL: nil)
     }
 
@@ -210,6 +216,7 @@ private final class Artist: NSObject, WKNavigationDelegate {
             how.snapshotWidth = NSNumber(value: 1600 / Double(webView.traitCollection.displayScale))
             webView.takeSnapshot(with: how) { image, _ in
                 self.canvas.removeFromSuperview()
+                self.cover.removeFromSuperview()
                 self.done(image?.pngData())
             }
         }

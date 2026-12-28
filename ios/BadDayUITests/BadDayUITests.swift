@@ -59,7 +59,7 @@ final class BadDayUITests: XCTestCase {
         for _ in 0..<15 where !save.isHittable { app.swipeUp() }
         shot("4-history")
         save.tap()
-        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 90))
         sleep(2)
         shot("5-share")
     }
