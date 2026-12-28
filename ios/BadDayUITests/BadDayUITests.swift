@@ -1,0 +1,54 @@
+import XCTest
+
+/// Uses the app the way a person would. Needs the demo site: `python3 -m http.server 8000 --directory demo`.
+final class BadDayUITests: XCTestCase {
+    private let app = XCUIApplication()
+
+    private func shot(_ name: String) {
+        let picture = XCUIScreen.main.screenshot()
+        let keep = XCTAttachment(screenshot: picture)
+        keep.name = name
+        keep.lifetime = .keepAlways
+        add(keep)
+        if let folder = ProcessInfo.processInfo.environment["SHOTS"] {
+            try? picture.pngRepresentation.write(to: URL(fileURLWithPath: folder).appendingPathComponent("\(name).png"))
+        }
+    }
+
+    private func text(_ start: String) -> XCUIElement {
+        app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
+    }
+
+    func testABadDay() {
+        continueAfterFailure = false
+        app.launch()
+        let address = app.webViews.textFields.firstMatch
+        XCTAssertTrue(address.waitForExistence(timeout: 60))
+        address.tap()
+        address.typeText("localhost:8000/before.html")
+        shot("1-ready")
+
+        app.webViews.buttons["Ruin it"].tap()
+        XCTAssertTrue(text("Done.").waitForExistence(timeout: 90))
+        shot("2-result")
+
+        // The fourth button belongs to the cracked screen.
+        let live = app.webViews.buttons.matching(identifier: "Try it live")
+        XCTAssertEqual(live.count, 6)
+        live.element(boundBy: 3).tap()
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 20))
+        XCTAssertTrue(text("Plants that forgive you").waitForExistence(timeout: 20))
+        sleep(2)
+        shot("3-live")
+        app.buttons["Done"].tap()
+
+        let save = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Save picture'")).firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 10))
+        for _ in 0..<15 where !save.isHittable { app.swipeUp() }
+        shot("4-history")
+        save.tap()
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 20))
+        sleep(2)
+        shot("5-share")
+    }
+}

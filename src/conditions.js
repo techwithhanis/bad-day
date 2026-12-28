@@ -3,7 +3,7 @@ import * as s from './score.js';
 
 // The eight conditions. They know nothing about the browser: a driver opens pages for them,
 // so the terminal, the Chrome extension and the Android app all score the same way.
-// See playwright-driver.js, extension/driver.js and android/app/src/main/assets/app.js.
+// See playwright-driver.js, extension/driver.js and phone.js.
 
 const sum = (list) => list.reduce((n, t) => n + t.length, 0);
 const secs = (ms) => `${(ms / 1000).toFixed(1)} s`;

@@ -32,7 +32,7 @@ export function spoil({ id, crackSvg, dead, reach, shake }) {
       svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
       root.append(document.importNode(svg, true));
     }
-    if (id === 'glasses') layer('inset:0;backdrop-filter:blur(1.4px)');
+    if (id === 'glasses') layer('inset:0;-webkit-backdrop-filter:blur(1.4px);backdrop-filter:blur(1.4px)');
     if (id === 'night') layer('inset:0;box-shadow:inset 0 0 90px rgba(0,0,0,.6)');
     if (id === 'bus') {
       document.documentElement.animate(

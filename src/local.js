@@ -38,6 +38,7 @@ export async function toPng(html, width = 1600, height = 900) {
   return canvas.toDataURL('image/png');
 }
 
+/** savePicture gets the share picture as a page of HTML, 1600 by 900. */
 export function localBackend(driver, { live, savePicture, ...rest }) {
   return {
     conditions: Object.entries(CONDITIONS).filter(([id]) => !driver.skips?.includes(id)).map(([id, c]) => ({ id, name: c.name })),
@@ -69,7 +70,7 @@ export function localBackend(driver, { live, savePicture, ...rest }) {
       const saved = () => runs('readonly', (s) => s.get(r.id));
       return [
         { label: 'Report', run: async () => showReport(page((await saved()).report)) },
-        { label: 'Save picture', run: async () => savePicture(await toPng(card((await saved()).report))) },
+        { label: 'Save picture', run: async () => savePicture(card((await saved()).report)) },
       ];
     },
     remove: (id) => runs('readwrite', (s) => s.delete(id)),

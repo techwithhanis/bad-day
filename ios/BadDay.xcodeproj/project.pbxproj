@@ -1,0 +1,246 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		BADDA7000000000000000001 /* BadDay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BadDay.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BADDA7000000000000000002 /* BadDayUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BadDayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BADDA7000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BADDA7000000000000000004 /* web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = web; sourceTree = "<group>"; };
+		BADDA7000000000000000005 /* src */ = {isa = PBXFileReference; lastKnownFileType = folder; name = src; path = ../src; sourceTree = "<group>"; };
+		BADDA7000000000000000006 /* BadDay */ = {isa = PBXFileSystemSynchronizedRootGroup; path = BadDay; sourceTree = "<group>"; };
+		BADDA7000000000000000007 /* BadDayUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = BadDayUITests; sourceTree = "<group>"; };
+		BADDA7000000000000000008 /* Products */ = {isa = PBXGroup; children = (BADDA7000000000000000001, BADDA7000000000000000002, ); name = Products; sourceTree = "<group>"; };
+		BADDA7000000000000000009 = {isa = PBXGroup; children = (BADDA7000000000000000006, BADDA7000000000000000007, BADDA7000000000000000004, BADDA7000000000000000005, BADDA7000000000000000003, BADDA7000000000000000008, ); sourceTree = "<group>"; };
+		BADDA700000000000000000A = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BADDA700000000000000000B = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BADDA700000000000000000C = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BADDA700000000000000000D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BADDA700000000000000000E = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BADDA700000000000000000F = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BADDA7000000000000000010 /* Copy the shared code */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Copy the shared code";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nOUT=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/web\"\nrm -rf \"$OUT\"\nmkdir -p \"$OUT/src\"\ncp \"$SRCROOT/web/index.html\" \"$OUT/\"\nfor name in address conditions local page phone report score spoil ui; do\n  cp \"$SRCROOT/../src/$name.js\" \"$OUT/src/\"\ndone\n";
+		};
+		BADDA7000000000000000011 /* BadDay */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BADDA7000000000000000012;
+			buildPhases = (BADDA700000000000000000A, BADDA700000000000000000B, BADDA700000000000000000C, BADDA7000000000000000010, );
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (BADDA7000000000000000006, );
+			name = BadDay;
+			productName = BadDay;
+			productReference = BADDA7000000000000000001;
+			productType = "com.apple.product-type.application";
+		};
+		BADDA7000000000000000013 /* BadDayUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BADDA7000000000000000014;
+			buildPhases = (BADDA700000000000000000D, BADDA700000000000000000E, BADDA700000000000000000F, );
+			buildRules = (
+			);
+			dependencies = (BADDA7000000000000000015, );
+			fileSystemSynchronizedGroups = (BADDA7000000000000000007, );
+			name = BadDayUITests;
+			productName = BadDayUITests;
+			productReference = BADDA7000000000000000002;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		BADDA7000000000000000015 = {isa = PBXTargetDependency; target = BADDA7000000000000000011; targetProxy = BADDA7000000000000000016; };
+		BADDA7000000000000000016 = {isa = PBXContainerItemProxy; containerPortal = BADDA7000000000000000017; proxyType = 1; remoteGlobalIDString = BADDA7000000000000000011; remoteInfo = BadDay; };
+		BADDA7000000000000000017 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					BADDA7000000000000000013 = {
+						TestTargetID = BADDA7000000000000000011;
+					};
+				};
+			};
+			buildConfigurationList = BADDA7000000000000000018;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base, );
+			mainGroup = BADDA7000000000000000009;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BADDA7000000000000000008;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (BADDA7000000000000000011, BADDA7000000000000000013, );
+		};
+		BADDA7000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 400;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				MARKETING_VERSION = 0.4.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BADDA700000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 400;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				MARKETING_VERSION = 0.4.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BADDA7000000000000000018 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BADDA7000000000000000019,
+				BADDA700000000000000001A,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BADDA700000000000000001B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bad Day";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.techwithhanish.badday;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		BADDA700000000000000001C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bad Day";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.techwithhanish.badday;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		BADDA7000000000000000012 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BADDA700000000000000001B,
+				BADDA700000000000000001C,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BADDA700000000000000001D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.techwithhanish.badday.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = BadDay;
+			};
+			name = Debug;
+		};
+		BADDA700000000000000001E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.techwithhanish.badday.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = BadDay;
+			};
+			name = Release;
+		};
+		BADDA7000000000000000014 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BADDA700000000000000001D,
+				BADDA700000000000000001E,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = BADDA7000000000000000017;
+}

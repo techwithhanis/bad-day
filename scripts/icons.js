@@ -10,4 +10,8 @@ for (const size of [16, 48, 128, 512]) {
   await page.setContent(`<style>*{margin:0}svg{display:block;width:100vw;height:100vh}</style>${svg}`);
   await page.screenshot({ path: `icons/${size}.png`, omitBackground: true });
 }
+// Apple rounds the corners itself and does not accept transparency.
+await page.setViewportSize({ width: 1024, height: 1024 });
+await page.setContent(`<style>*{margin:0}svg{display:block;width:100vw;height:100vh}</style>${svg.replace('rx="28"', '')}`);
+await page.screenshot({ path: 'ios/BadDay/Assets.xcassets/AppIcon.appiconset/icon.png' });
 await browser.close();
