@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added the iPhone app, with the same six conditions as Android.
+
 ## 0.3.0 (2026-12-28)
 
 - Added a Chrome extension with all eight conditions.

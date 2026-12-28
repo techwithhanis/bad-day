@@ -16,7 +16,7 @@ That opens the app. Type your site's address and press **Ruin it**.
 
 It uses the Chrome or Edge you already have. The results stay on your computer, and there is no account, API key or AI. You need Node 20 or newer.
 
-There is also a [Chrome extension](#chrome-extension) and an [Android app](#android-app).
+There is also a [Chrome extension](#chrome-extension), an [Android app](#android-app) and an [iPhone app](#iphone-app).
 
 ## What the app does
 
@@ -98,6 +98,12 @@ cd android
 ```
 
 It runs six conditions. Android does not let an app slow down the network or the processor of a web page, so **One bar of signal** and **Old phone** are left out. Scores also depend on the size of your phone.
+
+## iPhone app
+
+The same six conditions on an iPhone. The source is in [`ios/`](ios) and needs iOS 17.4 or newer, and a Mac with Xcode 16 or newer.
+
+Open `ios/BadDay.xcodeproj`, choose your team under **Signing & Capabilities**, pick your iPhone and press **Run**. A free Apple account is enough for your own phone.
 
 ## In GitHub Actions
 
