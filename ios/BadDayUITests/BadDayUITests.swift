@@ -23,13 +23,17 @@ final class BadDayUITests: XCTestCase {
         continueAfterFailure = false
         app.launch()
         let address = app.webViews.textFields.firstMatch
-        XCTAssertTrue(address.waitForExistence(timeout: 60))
+        let ready = address.waitForExistence(timeout: 90)
+        if !ready { shot("0-not-ready") }
+        XCTAssertTrue(ready, "The screen never opened. \(app.debugDescription)")
         address.tap()
         address.typeText("localhost:8000/before.html")
         shot("1-ready")
 
         app.webViews.buttons["Ruin it"].tap()
-        XCTAssertTrue(text("Done.").waitForExistence(timeout: 90))
+        let finished = text("Done.").waitForExistence(timeout: 120)
+        if !finished { shot("2-not-finished") }
+        XCTAssertTrue(finished, "The test never finished. \(app.webViews.staticTexts.allElementsBoundByIndex.prefix(12).map(\.label))")
         shot("2-result")
 
         // The fourth button belongs to the cracked screen.

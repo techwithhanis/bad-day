@@ -27,6 +27,11 @@ jobs:
           TEST_RUNNER_SHOTS="$RUNNER_TEMP/shots" xcodebuild test -project ios/BadDay.xcodeproj -scheme BadDay \
             -destination "id=$PHONE" -derivedDataPath ios/build -resultBundlePath "$RUNNER_TEMP/result.xcresult" \
             CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Explain a failure
+        if: failure()
+        run: |
+          xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/result.xcresult" | head -c 12000
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/shots" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ios-screenshots, path: "${{ runner.temp }}/shots", if-no-files-found: ignore }
