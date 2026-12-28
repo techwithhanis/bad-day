@@ -1,5 +1,9 @@
 # Bad Day
 
+[![test](https://github.com/techwithhanis/bad-day/actions/workflows/test.yml/badge.svg)](https://github.com/techwithhanis/bad-day/actions/workflows/test.yml)
+[![android](https://github.com/techwithhanis/bad-day/actions/workflows/android.yml/badge.svg)](https://github.com/techwithhanis/bad-day/actions/workflows/android.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-14181b)](LICENSE)
+
 **See your website the way a user sees it on their worst day.** Cracked screen, blazing sun, one bar of signal, a bumpy bus and one free hand.
 
 ![A demo shop tested under eight bad conditions, scoring 49 out of 100](docs/before.png)
@@ -11,6 +15,8 @@ npx github:techwithhanis/bad-day
 That opens the app. Type your site's address and press **Ruin it**.
 
 It uses the Chrome or Edge you already have. The results stay on your computer, and there is no account, API key or AI. You need Node 20 or newer.
+
+There is also a [Chrome extension](#chrome-extension) and an [Android app](#android-app).
 
 ## What the app does
 
@@ -63,6 +69,34 @@ The conditions are called `sun`, `bus`, `hand`, `crack`, `slow`, `old`, `glasses
 
 You get `report.html`, `card.png` to share and `report.json` for scripts.
 
+## Chrome extension
+
+Test the page you are looking at with one click. It runs all eight conditions.
+
+```bash
+git clone https://github.com/techwithhanis/bad-day
+cd bad-day
+npm install
+npm run build:extension
+```
+
+Open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and choose `dist/extension`. Then open any site and press the Bad Day button in the toolbar.
+
+It asks for Chrome's `debugger` permission, because that is the only way an extension can copy a slow network, a slow processor and a phone screen. It uses it only on the small window it opens, and Chrome shows a notice while it does. The site opens in your own browser profile, so you are tested as whoever you are signed in as.
+
+## Android app
+
+Test and try sites on a real phone, or share a page to Bad Day from any browser. The source is in [`android/`](android) and needs Android 10 or newer.
+
+Open the `android` folder in Android Studio and press **Run**, or:
+
+```bash
+cd android
+./gradlew installDebug
+```
+
+It runs six conditions. Android does not let an app slow down the network or the processor of a web page, so **One bar of signal** and **Old phone** are left out. Scores also depend on the size of your phone.
+
 ## In GitHub Actions
 
 ```yaml
@@ -83,7 +117,7 @@ You get `report.html`, `card.png` to share and `report.json` for scripts.
 
 ## Contributing
 
-Ideas for a ninth bad condition are welcome. Each one is a small object in [`src/run.js`](src/run.js). Run `npm install` and `npm test` before opening a pull request.
+Ideas for a ninth bad condition are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how the code fits together and how to add one.
 
 ## Credits
 
