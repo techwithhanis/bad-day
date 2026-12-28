@@ -102,12 +102,13 @@ assert any("give up here" in t or "in the office" in t for t in text), text
 
 print("Save the picture")
 for _ in range(20):
-    if any("Save picture" in words(n) for n in nodes()):
+    if any(words(n).startswith("Save picture") for n in nodes()):
         break
     adb("shell", "input", "swipe", "500", "1700", "500", "500", "200")
     time.sleep(1)
 shot("4-history")
-tap(find(r"Save picture", wait=10))
+time.sleep(2)
+tap(find(r"^Save picture", wait=10))
 time.sleep(6)
 shot("5-share")
 saved = adb("shell", "ls", "-la", "/sdcard/Pictures/Bad\\ Day").decode()
