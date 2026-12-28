@@ -1,11 +1,11 @@
 import { rng, REACH, DEAD } from './score.js';
 
-const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const W = 390;
 const H = 844;
 
 /** A crack that starts in one corner and splits as it goes. Same crack every time. */
-function crack() {
+export function crack() {
   const rand = rng(23);
   const lines = [];
   const grow = (x, y, angle, length, width) => {
@@ -40,7 +40,7 @@ const overlays = {
 const phone = (r) =>
   `<div class="phone ${r.id}" style="${r.id === 'night' ? `box-shadow:0 0 0 7px #14181b,0 0 ${Math.round(r.light * 90)}px ${Math.round(r.light * 26)}px #fff` : ''}"><div class="screen">${r.image ? `<img class="layer" src="data:image/jpeg;base64,${r.image}">` : ''}${overlays[r.id](r)}</div></div>`;
 
-const base = `
+export const css = `
 *{box-sizing:border-box;margin:0}
 body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14181b;background:#b9c6cc}
 .phone{width:${W}px;height:${H}px;border-radius:44px;background:#14181b;box-shadow:0 0 0 7px #14181b}
@@ -54,29 +54,35 @@ body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1
 const fitted = (r, k) =>
   `<div class="fit" style="width:${(W + 14) * k}px;height:${(H + 14) * k}px"><div style="transform:scale(${k});transform-origin:0 0;padding:7px;width:${W + 14}px">${phone(r)}</div></div>`;
 
-const host = (url) => { try { const u = new URL(url); return u.protocol === 'file:' ? u.pathname.split('/').pop() : u.host; } catch { return url; } };
+export const host = (url) => { try { const u = new URL(url); return u.protocol === 'file:' ? u.pathname.split('/').pop() : u.host; } catch { return url; } };
 
-export function page(report) {
-  const { score, verdict, results, url } = report;
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bad Day: ${esc(host(url))}, ${score}/100</title><style>${base}
-main{max-width:1180px;margin:auto;padding:56px 24px 80px}
-h1{font-size:clamp(40px,8vw,92px);line-height:.95;letter-spacing:-.045em;font-weight:800;max-width:11ch;text-wrap:balance}
-.top{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
-.total{font-size:clamp(72px,12vw,150px);line-height:.8;font-weight:800;letter-spacing:-.06em}.total small{font-size:24px;letter-spacing:0;font-weight:500}
-.site{overflow-wrap:anywhere;margin-top:18px}
+export const cards = `
 section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:20px}
 article{background:#eef2f3;border-radius:14px;padding:24px;display:grid;grid-template-columns:182px 1fr;gap:24px;overflow:hidden}
 article.night{background:#14181b;color:#eef2f3}
 h2{font-size:24px;line-height:1.15;letter-spacing:-.02em}.n{font-size:52px;line-height:1;font-weight:800;letter-spacing:-.05em;margin:10px 0 12px}
 .low{color:#b8150e}.night .low{color:#ff7a70}ul{padding-left:18px;margin-top:12px;font-size:15px}li{overflow-wrap:anywhere;margin-top:5px}.note{font-size:14px;margin-top:12px;opacity:.75}
+.fix{margin-top:14px;padding-top:12px;border-top:1px solid #c3cfd4;font-size:15px}.night .fix{border-color:#3a444a}.fix b{margin-right:4px}
+@media(max-width:520px){article{grid-template-columns:1fr}}`;
+export const article = (r) => `<article class="${r.id}">${fitted(r, 0.45)}<div><h2>${esc(r.name)}</h2><div class="n ${r.score < 55 ? 'low' : ''}">${r.score}</div><p>${esc(r.says)}</p>${r.items.length ? `<ul>${r.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${r.fix ? `<p class="fix"><b>Fix</b> ${esc(r.fix)}</p>` : ''}${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}</div></article>`;
+export const credit = 'Made by <a href="https://github.com/techwithhanis">Shilpa Rani</a>, <a href="https://techwithhanish.com">Tech With Hanish</a>';
+
+export function page(report) {
+  const { score, verdict, results, url } = report;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bad Day: ${esc(host(url))}, ${score}/100</title><style>${css}
+main{max-width:1180px;margin:auto;padding:56px 24px 80px}
+h1{font-size:clamp(40px,8vw,92px);line-height:.95;letter-spacing:-.045em;font-weight:800;max-width:11ch;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.total{font-size:clamp(72px,12vw,150px);line-height:.8;font-weight:800;letter-spacing:-.06em}.total small{font-size:24px;letter-spacing:0;font-weight:500}
+.site{overflow-wrap:anywhere;margin-top:18px}
+${cards}
 footer{margin-top:48px;font-size:15px}a{color:inherit}
-@media(max-width:520px){article{grid-template-columns:1fr}}
-</style><main><div class="top"><div><h1>${esc(verdict)}</h1><p class="site">${esc(url)}</p></div><div class="total">${score}<small> / 100</small></div></div><section>${results.map((r) => `<article class="${r.id}">${fitted(r, 0.45)}<div><h2>${esc(r.name)}</h2><div class="n ${r.score < 55 ? 'low' : ''}">${r.score}</div><p>${esc(r.says)}</p>${r.items.length ? `<ul>${r.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}</div></article>`).join('')}</section><footer>Made with <a href="https://github.com/techwithhanis/bad-day">bad-day</a>. These are simulations with fixed settings, not a replacement for testing with real people.</footer></main></html>`;
+</style><main><div class="top"><div><h1>${esc(verdict)}</h1><p class="site">${esc(url)}</p></div><div class="total">${score}<small> / 100</small></div></div><section>${results.map(article).join('')}</section><footer>Tested with <a href="https://github.com/techwithhanis/bad-day">Bad Day</a>. ${credit}. These are simulations with fixed settings, not a replacement for testing with real people.</footer></main></html>`;
 }
 
 export function card(report) {
   const k = 0.4;
-  return `<!doctype html><meta charset="utf-8"><style>${base}
+  return `<!doctype html><meta charset="utf-8"><style>${css}
 body{width:1600px;height:900px;padding:52px 56px;overflow:hidden}
 .head{display:flex;justify-content:space-between;align-items:flex-end;height:210px}
 h1{font-size:88px;line-height:.95;letter-spacing:-.045em;font-weight:800;max-width:1080px;text-wrap:balance}
@@ -86,7 +92,7 @@ h1{font-size:88px;line-height:.95;letter-spacing:-.045em;font-weight:800;max-wid
 .low{color:#b8150e}.foot{position:absolute;left:56px;right:56px;bottom:36px;font-size:22px;display:flex;justify-content:space-between}</style>
 <div class="head"><h1>${esc(report.verdict)}</h1><div class="total">${report.score}<small> / 100</small></div></div>
 <div class="row">${report.results.map((r) => `<div>${fitted(r, k)}<p><b class="${r.score < 55 ? 'low' : ''}">${r.score}</b>${esc(r.name)}</p></div>`).join('')}</div>
-<div class="foot"><span>${esc(host(report.url)).slice(0, 60)}</span><span>github.com/techwithhanis/bad-day</span></div>`;
+<div class="foot"><span>${esc(host(report.url)).slice(0, 60)}</span><span>Bad Day by Tech With Hanish &nbsp; github.com/techwithhanis/bad-day</span></div>`;
 }
 
 export async function render(browser, report) {
@@ -95,6 +101,6 @@ export async function render(browser, report) {
   await p.setContent(card(report), { waitUntil: 'load' });
   const png = await p.screenshot({ type: 'png' });
   await context.close();
-  const json = { ...report, results: report.results.map(({ id, name, score, says, items }) => ({ id, name, score, says, items })) };
+  const json = { ...report, results: report.results.map(({ id, name, score, says, items, fix }) => ({ id, name, score, says, items, fix })) };
   return { 'report.html': page(report), 'card.png': png, 'report.json': JSON.stringify(json, null, 2) };
 }

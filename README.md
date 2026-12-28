@@ -5,10 +5,24 @@
 ![A demo shop tested under eight bad conditions, scoring 49 out of 100](docs/before.png)
 
 ```bash
-npx github:techwithhanis/bad-day your-site.com
+npx github:techwithhanis/bad-day
 ```
 
-It opens your page in the Chrome or Edge you already have, runs eight bad situations on it and gives you a score, a picture of each one and a list of what broke. Nothing is uploaded, and there is no account, API key or AI. You need Node 20 or newer.
+That opens the app. Type your site's address and press **Ruin it**.
+
+It uses the Chrome or Edge you already have. The results stay on your computer, and there is no account, API key or AI. You need Node 20 or newer.
+
+## What the app does
+
+![The Bad Day app showing results for a demo shop](docs/app.png)
+
+- **Scores your site** under eight bad conditions, with a picture of each.
+- **Tells you the fix**, down to the exact text colour to use.
+- **Lets you try it live.** Open your real site with a cracked screen or a shaking bus and use it yourself.
+- **Remembers earlier tests** and shows what got better or worse.
+- **Makes a picture** of the result to share.
+
+![Live mode with a cracked screen, blazing sun, one free hand, no glasses and 3 a.m.](docs/live.png)
 
 ## The eight conditions
 
@@ -31,9 +45,12 @@ This is the same shop after changing its colours, button sizes, fixed bar and da
 
 ![The same shop after fixes, scoring 100 out of 100](docs/after.png)
 
-## Options
+## In the terminal
 
 ```bash
+bad-day                             # open the app
+bad-day your-site.com               # test one page
+bad-day your-site.com --live crack  # use it yourself with one condition on
 bad-day localhost:3000              # a local site
 bad-day page.html                   # a file
 bad-day your-site.com --only sun,bus
@@ -68,8 +85,10 @@ You get `report.html`, `card.png` to share and `report.json` for scripts.
 
 Ideas for a ninth bad condition are welcome. Each one is a small object in [`src/run.js`](src/run.js). Run `npm install` and `npm test` before opening a pull request.
 
-## Who made this
+## Credits
 
-[Tech With Hanish](https://techwithhanish.com) turns ideas into web, desktop, Android and iOS apps. If your site had a bad day and you want help fixing it, [talk to us](https://techwithhanish.com).
+Created by **[Shilpa Rani](https://github.com/techwithhanis)**, founder of **[Tech With Hanish](https://techwithhanish.com)**. Browser control by [Playwright](https://playwright.dev).
 
-MIT licensed.
+We turn ideas into web, desktop, Android and iOS apps. If your site had a bad day and you want help fixing it, [talk to us](https://techwithhanish.com).
+
+[MIT licensed](LICENSE). You can use and change it freely. Keep the copyright notice when you share it.

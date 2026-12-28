@@ -25,6 +25,17 @@ export function contrast(a, b, glare = GLARE) {
 /** Large text stays readable at lower contrast. */
 export const washedOut = (t) => contrast(t.color, t.bg) < (t.size >= 24 ? 1.6 : 2);
 
+/** The closest colour that survives daylight and also passes WCAG AA indoors. */
+export function readable(t) {
+  const target = luminance(t.bg) > 0.35 ? 0 : 255;
+  const needed = t.size >= 24 ? 3 : 4.5;
+  for (let k = 0; k <= 1; k += 0.02) {
+    const color = t.color.map((c) => Math.round(c + (target - c) * k));
+    if (!washedOut({ ...t, color }) && contrast(color, t.bg, 0.05) >= needed) return `#${color.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+  }
+  return target ? '#ffffff' : '#000000';
+}
+
 /** Small seeded random generator, so the same page always gets the same score. */
 export function rng(seed = 7) {
   return () => {
