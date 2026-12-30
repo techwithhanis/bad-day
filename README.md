@@ -166,10 +166,10 @@ Ideas for a ninth bad condition are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) 
 
 ## Credits
 
-Also free from us: [Quick Question](https://github.com/techwithhanis/quick-question), a GitHub Action that keeps AI slop pull requests out of your review queue.
+Also free from us: [Quick Question](https://github.com/techwithhanis/quick-question), a GitHub Action that keeps AI slop pull requests out of your review queue, and [Enough News](https://github.com/techwithhanis/enough-news), a daily news digest that ends after ten stories.
 
 Created by **[Shilpa Rani](https://github.com/techwithhanis)**, founder of **[Tech With Hanish](https://techwithhanish.com)**. Browser control by [Playwright](https://playwright.dev).
 
-We turn ideas into web, desktop, Android and iOS apps. If your site had a bad day and you want help fixing it, [talk to us](https://techwithhanish.com).
+We turn ideas into web, desktop, Android and iOS apps. If your site had a bad day and you want help fixing it, [talk to us](https://techwithhanish.com/?utm_source=github&utm_medium=readme&utm_campaign=bad-day).
 
 [MIT licensed](LICENSE). You can use and change it freely. Keep the copyright notice when you share it.
